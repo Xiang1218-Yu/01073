@@ -4,9 +4,7 @@
 
 ## How to Run
 
-### 方式一：本地编译（推荐）
-
-#### Windows 一键启动
+### Windows 一键启动
 
 双击运行 `build_and_run.bat`
 
@@ -19,7 +17,7 @@
 
 首次运行需下载约 800MB 依赖，之后直接编译运行。
 
-#### macOS / Linux 一键启动
+### macOS / Linux 一键启动
 
 ```bash
 chmod +x build_and_run.sh
@@ -31,21 +29,6 @@ chmod +x build_and_run.sh
 - macOS：通过 Homebrew 安装 Qt6 和 CMake（使用清华镜像加速）
 - Linux：通过系统包管理器安装依赖（支持 Ubuntu/Debian/Fedora/Arch 等）
 - 编译项目并启动游戏
-
-### 方式二：Docker 启动
-
-#### macOS / Linux
-
-```bash
-chmod +x docker_run.sh
-./docker_run.sh
-```
-
-注意：
-
-- macOS 需要安装 XQuartz（脚本会自动安装）
-- 首次安装 XQuartz 后需要重启电脑
-- Linux 需要有 X11 环境
 
 ## Services
 
@@ -79,7 +62,6 @@ chmod +x docker_run.sh
 .
 ├── gomoku/                     # 主项目目录
 │   ├── CMakeLists.txt          # CMake 构建配置
-│   ├── Dockerfile              # Docker 构建文件
 │   ├── build/                  # 编译输出目录（自动生成）
 │   └── src/                    # 源代码
 │       ├── main.cpp            # 程序入口
@@ -95,8 +77,6 @@ chmod +x docker_run.sh
 ├── tools/                      # 自动下载的工具（Windows，自动生成）
 ├── build_and_run.bat           # Windows 一键启动
 ├── build_and_run.sh            # macOS/Linux 一键启动
-├── docker_run.sh               # Docker 启动脚本
-├── docker-compose.yml          # Docker Compose 配置
 ├── .gitignore
 └── README.md
 ```
@@ -120,7 +100,6 @@ chmod +x docker_run.sh
 - C++ 17
 - Qt 6
 - CMake 3.16+
-- Docker (可选)
 
 ## 系统要求
 
