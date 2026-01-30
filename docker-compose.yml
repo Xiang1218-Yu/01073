@@ -1,0 +1,18 @@
+version: "3.8"
+
+services:
+  gomoku:
+    build:
+      context: ./gomoku
+      dockerfile: Dockerfile
+    container_name: gomoku-game
+    environment:
+      - DISPLAY=${DISPLAY}
+      - QT_QPA_PLATFORM=xcb
+    volumes:
+      # Linux X11 socket
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      # macOS XQuartz socket
+      - ~/.Xauthority:/root/.Xauthority:rw
+    network_mode: host
+    restart: "no"
