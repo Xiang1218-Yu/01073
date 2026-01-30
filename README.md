@@ -77,11 +77,12 @@ chmod +x docker_run.sh
 
 ```
 .
-├── gomoku/                 # 主项目目录
-│   ├── CMakeLists.txt      # CMake 构建配置
-│   ├── Dockerfile          # Docker 构建文件
-│   └── src/                # 源代码
-│       ├── main.cpp        # 程序入口
+├── gomoku/                     # 主项目目录
+│   ├── CMakeLists.txt          # CMake 构建配置
+│   ├── Dockerfile              # Docker 构建文件
+│   ├── build/                  # 编译输出目录（自动生成）
+│   └── src/                    # 源代码
+│       ├── main.cpp            # 程序入口
 │       ├── mainwindow.cpp/h    # 主窗口
 │       ├── gameboard.cpp/h     # 棋盘绘制
 │       ├── gamecontroller.cpp/h # 游戏控制
@@ -89,13 +90,13 @@ chmod +x docker_run.sh
 │       ├── aiplayer.cpp/h      # AI 对手
 │       ├── controlpanel.cpp/h  # 控制面板
 │       └── types.h             # 类型定义
-├── docs/                   # 设计文档
-│   └── project_design.md   # 项目设计文档
-├── tools/                  # 自动下载的工具（首次运行后生成）
-├── build_and_run.bat       # Windows 一键启动
-├── build_and_run.sh        # macOS/Linux 一键启动
-├── docker_run.sh           # Docker 启动脚本
-├── docker-compose.yml      # Docker Compose 配置
+├── docs/                       # 设计文档
+│   └── project_design.md       # 项目设计文档
+├── tools/                      # 自动下载的工具（Windows，自动生成）
+├── build_and_run.bat           # Windows 一键启动
+├── build_and_run.sh            # macOS/Linux 一键启动
+├── docker_run.sh               # Docker 启动脚本
+├── docker-compose.yml          # Docker Compose 配置
 ├── .gitignore
 └── README.md
 ```
@@ -124,5 +125,5 @@ chmod +x docker_run.sh
 ## 系统要求
 
 - Windows 10/11 (x64)
-- macOS 10.15+ (Intel/Apple Silicon)
+- macOS 10.15+ (Intel / Apple Silicon)
 - Linux (Ubuntu 22.04+, Fedora 38+, Arch 等)
