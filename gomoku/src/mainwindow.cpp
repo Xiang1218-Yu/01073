@@ -26,7 +26,7 @@ void MainWindow::setupUI()
 {
     // 设置窗口属性
     setWindowTitle("五子棋 - Gomoku");
-    setFixedSize(850, 680);
+    setFixedSize(920, 720);
     
     // 设置窗口背景
     setStyleSheet(R"(
@@ -41,8 +41,8 @@ void MainWindow::setupUI()
     
     // 主布局
     QHBoxLayout* mainLayout = new QHBoxLayout(centralWidget);
-    mainLayout->setSpacing(20);
-    mainLayout->setContentsMargins(20, 20, 20, 20);
+    mainLayout->setSpacing(16);
+    mainLayout->setContentsMargins(16, 16, 16, 16);
     
     // 棋盘容器（带阴影效果）
     QWidget* boardContainer = new QWidget();
@@ -51,12 +51,12 @@ void MainWindow::setupUI()
         #boardContainer {
             background-color: #DEB887;
             border-radius: 12px;
-            padding: 10px;
+            padding: 8px;
         }
     )");
     
     QVBoxLayout* boardLayout = new QVBoxLayout(boardContainer);
-    boardLayout->setContentsMargins(10, 10, 10, 10);
+    boardLayout->setContentsMargins(8, 8, 8, 8);
     boardLayout->addWidget(m_board);
     
     // 控制面板容器
