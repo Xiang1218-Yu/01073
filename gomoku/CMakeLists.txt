@@ -17,6 +17,7 @@ set(SOURCES
     src/mainwindow.cpp
     src/gameboard.cpp
     src/gamecontroller.cpp
+    src/gamestate.cpp
     src/gamelogic.cpp
     src/aiplayer.cpp
     src/controlpanel.cpp
@@ -27,6 +28,7 @@ set(HEADERS
     src/mainwindow.h
     src/gameboard.h
     src/gamecontroller.h
+    src/gamestate.h
     src/gamelogic.h
     src/aiplayer.h
     src/controlpanel.h

@@ -32,7 +32,7 @@ enum class GameMode {
 };
 
 // 游戏状态
-enum class GameState {
+enum class GameStatus {
     NotStarted,
     Playing,
     BlackWin,
@@ -66,6 +66,17 @@ inline QString playerName(Player p) {
         case Player::Black: return "黑棋";
         case Player::White: return "白棋";
         default: return "无";
+    }
+}
+
+inline QString gameStatusName(GameStatus s) {
+    switch (s) {
+        case GameStatus::NotStarted: return "未开始";
+        case GameStatus::Playing: return "进行中";
+        case GameStatus::BlackWin: return "黑棋胜";
+        case GameStatus::WhiteWin: return "白棋胜";
+        case GameStatus::Draw: return "平局";
+        default: return "未知";
     }
 }
 

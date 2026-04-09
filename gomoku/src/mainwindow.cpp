@@ -146,7 +146,7 @@ void MainWindow::onStartGame()
     m_controller->startGame(mode);
     m_board->setInteractive(true);
     m_controlPanel->setGameStarted(true);
-    m_controlPanel->setGameState(GameState::Playing);
+    m_controlPanel->setGameStatus(GameStatus::Playing);
 }
 
 void MainWindow::onUndoMove()
@@ -177,21 +177,21 @@ void MainWindow::onBoardUpdated()
     m_board->setBoardData(m_controller->getBoardData());
 }
 
-void MainWindow::onGameOver(GameState state)
+void MainWindow::onGameOver(GameStatus state)
 {
     m_board->setInteractive(false);
-    m_controlPanel->setGameState(state);
+    m_controlPanel->setGameStatus(state);
     m_controlPanel->setGameEnded(); // 游戏结束，允许切换模式
     
     QString message;
     switch (state) {
-        case GameState::BlackWin:
+        case GameStatus::BlackWin:
             message = "黑棋获胜！";
             break;
-        case GameState::WhiteWin:
+        case GameStatus::WhiteWin:
             message = "白棋获胜！";
             break;
-        case GameState::Draw:
+        case GameStatus::Draw:
             message = "平局！";
             break;
         default:

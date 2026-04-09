@@ -21,7 +21,7 @@ private slots:
     void onUndoMove();
     void onRestartGame();
     void onBoardUpdated();
-    void onGameOver(GameState state);
+    void onGameOver(GameStatus status);
     void onCurrentPlayerChanged(Player player);
     void onCellClicked(int row, int col);
 
