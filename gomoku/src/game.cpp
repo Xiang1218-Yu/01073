@@ -5,6 +5,8 @@ namespace Gomoku {
 Game::Game()
     : m_currentPlayer(Player::Black)
     , m_state(GameState::NotStarted)
+    , m_mode(GameMode::PVP)
+    , m_winner(Player::None)
     , m_moveCount(0)
 {
     reset();
@@ -23,28 +25,66 @@ void Game::reset()
     m_history.clear();
     m_currentPlayer = Player::Black;
     m_state = GameState::NotStarted;
+    m_mode = GameMode::PVP;
+    m_winner = Player::None;
     m_moveCount = 0;
+}
+
+void Game::start(GameMode mode)
+{
+    reset();
+    m_mode = mode;
+    m_state = GameState::Playing;
 }
 
 bool Game::isValidMove(int row, int col) const
 {
+    if (m_state != GameState::Playing) {
+        return false;
+    }
     if (row < 0 || row >= BOARD_SIZE || col < 0 || col >= BOARD_SIZE) {
         return false;
     }
     return m_board[row][col] == Player::None;
 }
 
-bool Game::placePiece(int row, int col, Player player)
+MoveResult Game::placePiece(int row, int col)
 {
-    if (!isValidMove(row, col) || player == Player::None) {
-        return false;
+    if (!isValidMove(row, col)) {
+        return MoveResult::Invalid;
     }
     
-    m_board[row][col] = player;
-    m_history.append(Move(row, col, player));
+    Player current = m_currentPlayer;
+    m_board[row][col] = current;
+    m_history.append(Move(row, col, current));
     m_moveCount++;
     
-    return true;
+    MoveResult result = MoveResult::Success;
+    updateGameState(row, col, result);
+    
+    if (result == MoveResult::Success) {
+        m_currentPlayer = getOpponent(current);
+    }
+    
+    return result;
+}
+
+void Game::updateGameState(int row, int col, MoveResult& result)
+{
+    Player winner = checkWin(row, col);
+    
+    if (winner == Player::Black) {
+        m_state = GameState::BlackWin;
+        m_winner = Player::Black;
+        result = MoveResult::Win;
+    } else if (winner == Player::White) {
+        m_state = GameState::WhiteWin;
+        m_winner = Player::White;
+        result = MoveResult::Win;
+    } else if (isDraw()) {
+        m_state = GameState::Draw;
+        result = MoveResult::Draw;
+    }
 }
 
 Player Game::getPiece(int row, int col) const
@@ -109,9 +149,15 @@ bool Game::undoMove()
         return false;
     }
     
+    if (isGameOver()) {
+        m_state = GameState::Playing;
+        m_winner = Player::None;
+    }
+    
     Move lastMove = m_history.takeLast();
     m_board[lastMove.row][lastMove.col] = Player::None;
     m_moveCount--;
+    m_currentPlayer = lastMove.player;
     
     return true;
 }

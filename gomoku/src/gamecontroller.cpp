@@ -7,7 +7,6 @@ namespace Gomoku {
 GameController::GameController(QObject *parent)
     : QObject(parent)
     , m_ai(new AIPlayer(this))
-    , m_gameMode(GameMode::PVP)
     , m_humanPlayer(Player::Black)
 {
 }
@@ -18,11 +17,8 @@ GameController::~GameController()
 
 void GameController::startGame(GameMode mode)
 {
-    m_gameMode = mode;
     m_humanPlayer = Player::Black;
-    
-    m_game.reset();
-    m_game.setState(GameState::Playing);
+    m_game.start(mode);
     
     qDebug() << "Game started, mode:" << (mode == GameMode::PVP ? "PVP" : "PVE");
     
@@ -38,26 +34,24 @@ void GameController::makeMove(int row, int col)
         return;
     }
     
-    if (m_gameMode == GameMode::PVE && m_game.getCurrentPlayer() != m_humanPlayer) {
+    if (m_game.getMode() == GameMode::PVE && m_game.getCurrentPlayer() != m_humanPlayer) {
         qDebug() << "Not human player's turn";
         return;
     }
     
-    Player current = m_game.getCurrentPlayer();
-    
-    if (!m_game.placePiece(row, col, current)) {
+    MoveResult result = m_game.placePiece(row, col);
+    if (result == MoveResult::Invalid) {
         qDebug() << "Invalid move at" << row << col;
         return;
     }
     
-    qDebug() << "Move placed at" << row << col << "by" << playerName(current);
+    qDebug() << "Move placed at" << row << col << "by" << playerName(m_game.getWinner() != Player::None ? m_game.getWinner() : getOpponent(m_game.getCurrentPlayer()));
     
     emit boardUpdated();
     
-    checkGameEnd(row, col);
+    handleGameResult(result);
     
     if (m_game.isPlaying()) {
-        m_game.switchPlayer();
         emit currentPlayerChanged(m_game.getCurrentPlayer());
         triggerAIMove();
     }
@@ -65,7 +59,7 @@ void GameController::makeMove(int row, int col)
 
 void GameController::triggerAIMove()
 {
-    if (m_gameMode == GameMode::PVE && m_game.getCurrentPlayer() != m_humanPlayer) {
+    if (m_game.getMode() == GameMode::PVE && m_game.getCurrentPlayer() != m_humanPlayer) {
         QTimer::singleShot(300, this, &GameController::aiMove);
     }
 }
@@ -79,17 +73,15 @@ void GameController::aiMove()
     QPoint move = m_ai->calculateMove(m_game.getBoard(), m_game.getCurrentPlayer());
     
     if (move.x() >= 0 && move.y() >= 0) {
-        Player current = m_game.getCurrentPlayer();
-        
-        if (m_game.placePiece(move.x(), move.y(), current)) {
+        MoveResult result = m_game.placePiece(move.x(), move.y());
+        if (result != MoveResult::Invalid) {
             qDebug() << "AI move at" << move.x() << move.y();
             
             emit boardUpdated();
             
-            checkGameEnd(move.x(), move.y());
+            handleGameResult(result);
             
             if (m_game.isPlaying()) {
-                m_game.switchPlayer();
                 emit currentPlayerChanged(m_game.getCurrentPlayer());
             }
         }
@@ -98,21 +90,11 @@ void GameController::aiMove()
 
 void GameController::undoMove()
 {
-    GameState currentState = m_game.getState();
-    
-    if (currentState != GameState::Playing && currentState != GameState::NotStarted) {
-        m_game.setState(GameState::Playing);
-    }
-    
-    if (m_gameMode == GameMode::PVE) {
-        if (m_game.undoMove()) {
-            m_game.undoMove();
-            m_game.setCurrentPlayer(m_humanPlayer);
-        }
+    if (m_game.getMode() == GameMode::PVE) {
+        m_game.undoMove();
+        m_game.undoMove();
     } else {
-        if (m_game.undoMove()) {
-            m_game.switchPlayer();
-        }
+        m_game.undoMove();
     }
     
     qDebug() << "Undo move, current player:" << playerName(m_game.getCurrentPlayer());
@@ -121,25 +103,14 @@ void GameController::undoMove()
     emit currentPlayerChanged(m_game.getCurrentPlayer());
 }
 
-void GameController::checkGameEnd(int row, int col)
+void GameController::handleGameResult(MoveResult result)
 {
-    Player winner = m_game.checkWin(row, col);
-    GameState endState = GameState::Playing;
-    
-    if (winner == Player::Black) {
-        endState = GameState::BlackWin;
-        qDebug() << "Black wins!";
-    } else if (winner == Player::White) {
-        endState = GameState::WhiteWin;
-        qDebug() << "White wins!";
-    } else if (m_game.isDraw()) {
-        endState = GameState::Draw;
+    if (result == MoveResult::Win) {
+        emit gameOver(m_game.getState());
+        qDebug() << (m_game.getWinner() == Player::Black ? "Black" : "White") << "wins!";
+    } else if (result == MoveResult::Draw) {
+        emit gameOver(m_game.getState());
         qDebug() << "Draw!";
-    }
-    
-    if (endState != GameState::Playing) {
-        m_game.setState(endState);
-        emit gameOver(endState);
     }
 }
 

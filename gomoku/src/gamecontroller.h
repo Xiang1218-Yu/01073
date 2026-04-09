@@ -21,7 +21,7 @@ public:
     
     Player getCurrentPlayer() const { return m_game.getCurrentPlayer(); }
     GameState getGameState() const { return m_game.getState(); }
-    GameMode getGameMode() const { return m_gameMode; }
+    GameMode getGameMode() const { return m_game.getMode(); }
     const BoardData& getBoardData() const { return m_game.getBoard(); }
     bool isPlaying() const { return m_game.isPlaying(); }
 
@@ -35,13 +35,13 @@ private slots:
     void aiMove();
 
 private:
-    void checkGameEnd(int row, int col);
+    void handleGameResult(MoveResult result);
     void triggerAIMove();
+    
+    Player m_humanPlayer;
     
     Game m_game;
     AIPlayer* m_ai;
-    GameMode m_gameMode;
-    Player m_humanPlayer;
 };
 
 }
