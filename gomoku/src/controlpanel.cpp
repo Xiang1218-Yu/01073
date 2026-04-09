@@ -238,28 +238,28 @@ void ControlPanel::setCurrentPlayer(Player player)
     m_currentPlayerLabel->setText(QString("当前玩家：%1").arg(playerName(player)));
 }
 
-void ControlPanel::setGameState(GameState state)
+void ControlPanel::setGameStatus(GameStatus state)
 {
     QString statusText;
     QString statusColor = "#2c3e50";
     
     switch (state) {
-        case GameState::NotStarted:
+        case GameStatus::NotStarted:
             statusText = "点击「开始游戏」";
             break;
-        case GameState::Playing:
+        case GameStatus::Playing:
             statusText = "游戏进行中...";
             statusColor = "#27ae60";
             break;
-        case GameState::BlackWin:
+        case GameStatus::BlackWin:
             statusText = "🎉 黑棋获胜！";
             statusColor = "#e74c3c";
             break;
-        case GameState::WhiteWin:
+        case GameStatus::WhiteWin:
             statusText = "🎉 白棋获胜！";
             statusColor = "#e74c3c";
             break;
-        case GameState::Draw:
+        case GameStatus::Draw:
             statusText = "🤝 平局！";
             statusColor = "#f39c12";
             break;

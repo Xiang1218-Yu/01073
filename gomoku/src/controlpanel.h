@@ -20,7 +20,7 @@ public:
     void setCurrentPlayer(Player player);
     
     // 更新游戏状态显示
-    void setGameState(GameState state);
+    void setGameStatus(GameStatus status);
     
     // 获取选择的游戏模式
     GameMode getSelectedMode() const;
