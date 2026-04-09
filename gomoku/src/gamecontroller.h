@@ -3,7 +3,7 @@
 
 #include <QObject>
 #include "types.h"
-#include "gamelogic.h"
+#include "game.h"
 #include "aiplayer.h"
 
 namespace Gomoku {
@@ -15,62 +15,35 @@ public:
     explicit GameController(QObject *parent = nullptr);
     ~GameController();
     
-    // 开始新游戏
     void startGame(GameMode mode);
-    
-    // 落子
     void makeMove(int row, int col);
-    
-    // 悔棋
     void undoMove();
     
-    // 获取当前玩家
-    Player getCurrentPlayer() const { return m_currentPlayer; }
-    
-    // 获取游戏状态
-    GameState getGameState() const { return m_gameState; }
-    
-    // 获取游戏模式
+    Player getCurrentPlayer() const { return m_game.getCurrentPlayer(); }
+    GameState getGameState() const { return m_game.getState(); }
     GameMode getGameMode() const { return m_gameMode; }
-    
-    // 获取棋盘数据
-    const BoardData& getBoardData() const;
-    
-    // 游戏是否进行中
-    bool isPlaying() const { return m_gameState == GameState::Playing; }
+    const BoardData& getBoardData() const { return m_game.getBoard(); }
+    bool isPlaying() const { return m_game.isPlaying(); }
 
 signals:
-    // 棋盘更新信号
     void boardUpdated();
-    
-    // 游戏结束信号
     void gameOver(GameState state);
-    
-    // 当前玩家变更信号
     void currentPlayerChanged(Player player);
-    
-    // 游戏开始信号
     void gameStarted();
 
 private slots:
-    // AI 落子
     void aiMove();
 
 private:
-    // 切换玩家
-    void switchPlayer();
-    
-    // 检查游戏结束
     void checkGameEnd(int row, int col);
+    void triggerAIMove();
     
-    GameLogic* m_logic;
+    Game m_game;
     AIPlayer* m_ai;
     GameMode m_gameMode;
-    GameState m_gameState;
-    Player m_currentPlayer;
     Player m_humanPlayer;
 };
 
-} // namespace Gomoku
+}
 
-#endif // GAMECONTROLLER_H
+#endif
