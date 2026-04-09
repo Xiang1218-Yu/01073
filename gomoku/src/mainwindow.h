@@ -18,6 +18,7 @@ public:
 
 private slots:
     void onStartGame();
+    void onGameStarted();
     void onUndoMove();
     void onRestartGame();
     void onBoardUpdated();

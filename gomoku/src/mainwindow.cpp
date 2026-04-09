@@ -90,6 +90,8 @@ void MainWindow::setupConnections()
             this, &MainWindow::onRestartGame);
     
     // 游戏控制器信号
+    connect(m_controller, &GameController::gameStarted,
+            this, &MainWindow::onGameStarted);
     connect(m_controller, &GameController::boardUpdated, 
             this, &MainWindow::onBoardUpdated);
     connect(m_controller, &GameController::gameOver, 
@@ -144,6 +146,10 @@ void MainWindow::onStartGame()
 {
     GameMode mode = m_controlPanel->getSelectedMode();
     m_controller->startGame(mode);
+}
+
+void MainWindow::onGameStarted()
+{
     m_board->setInteractive(true);
     m_controlPanel->setGameStarted(true);
     m_controlPanel->setGameStatus(GameStatus::Playing);

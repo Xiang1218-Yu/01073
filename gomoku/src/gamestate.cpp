@@ -1,4 +1,5 @@
 #include "gamestate.h"
+#include "gamelogic.h"
 
 namespace Gomoku {
 
@@ -51,10 +52,7 @@ bool GameState::setPiece(int row, int col, Player player)
 
 bool GameState::isValidMove(int row, int col) const
 {
-    if (row < 0 || row >= BOARD_SIZE || col < 0 || col >= BOARD_SIZE) {
-        return false;
-    }
-    return m_board[row][col] == Player::None;
+    return GameLogic::isValidMove(m_board, row, col);
 }
 
 void GameState::switchPlayer()
