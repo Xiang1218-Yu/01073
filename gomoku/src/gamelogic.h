@@ -1,51 +1,38 @@
 #ifndef GAMELOGIC_H
 #define GAMELOGIC_H
 
-#include <QObject>
 #include "types.h"
 
 namespace Gomoku {
 
-class GameLogic : public QObject {
-    Q_OBJECT
+// 前向声明
+class GameStateModel;
 
+// 游戏逻辑类 - 纯规则计算，只读不修改
+// 所有方法均为静态 const，不维护任何成员变量，不修改任何状态
+class GameLogic {
 public:
-    explicit GameLogic(QObject *parent = nullptr);
+    // ========== 落子验证（只读） ==========
+    // 检查是否是有效的落子位置
+    static bool isValidMove(const GameStateModel& state, int row, int col);
     
-    // 重置棋盘
-    void reset();
+    // 检查是否可以落子（位置有效且为空）
+    static bool canPlacePiece(const GameStateModel& state, int row, int col);
     
-    // 落子
-    bool placePiece(int row, int col, Player player);
-    
-    // 检查是否有效落子位置
-    bool isValidMove(int row, int col) const;
-    
-    // 检查胜利（返回获胜玩家，None 表示未结束）
-    Player checkWin(int row, int col) const;
+    // ========== 胜利检查（只读） ==========
+    // 检查指定位置是否产生胜利
+    static Player checkWin(const GameStateModel& state, int row, int col);
     
     // 检查是否平局
-    bool isDraw() const;
+    static bool isDraw(const GameStateModel& state);
     
-    // 获取棋盘数据
-    const BoardData& getBoardData() const { return m_board; }
-    
-    // 获取指定位置的棋子
-    Player getPiece(int row, int col) const;
-    
-    // 悔棋
-    bool undoMove();
-    
-    // 获取历史记录
-    const QVector<Move>& getHistory() const { return m_history; }
+    // 检查游戏是否结束，返回获胜方或 None
+    static Player checkGameEnd(const GameStateModel& state, int row, int col);
 
 private:
-    // 检查某方向是否连成五子
-    int countDirection(int row, int col, int dRow, int dCol, Player player) const;
-    
-    BoardData m_board;
-    QVector<Move> m_history;
-    int m_moveCount;
+    // 检查某方向连续棋子数（只读）
+    static int countDirection(const BoardData& board, int row, int col, 
+                               int dRow, int dCol, Player player);
 };
 
 } // namespace Gomoku
